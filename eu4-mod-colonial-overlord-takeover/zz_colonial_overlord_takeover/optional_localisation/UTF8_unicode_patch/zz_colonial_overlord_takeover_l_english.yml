@@ -1,0 +1,6 @@
+﻿l_english:
+ zz_seize_extra_regional_land:0 "接管域外领土"
+ zz_seize_extra_regional_land_title:0 "接管域外领土"
+ zz_seize_extra_regional_land_desc:0 "命令该殖民领交出它所有不在其首都所在殖民地区内的省份。这些省份将直接移交给宗主国，宗主国获得其核心；殖民领失去这些省份及相应核心。殖民领的首都不会被接管。"
+ zz_seize_extra_regional_land_tooltip:0 "需要该国是你的殖民领，并且拥有至少一块位于其首都所在殖民地区之外的省份。"
+ zz_seize_extra_regional_land_alert_tooltip:0 "接管你的殖民领在首都所在殖民地区之外的领土。"

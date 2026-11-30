@@ -1,0 +1,6 @@
+﻿l_english:
+ zz_seize_extra_regional_land:0 "Seize Extra-Regional Land"
+ zz_seize_extra_regional_land_title:0 "Seize Extra-Regional Land"
+ zz_seize_extra_regional_land_desc:0 "Order this colonial subject to hand over every province it owns that lies outside the colonial region containing its capital. The provinces pass directly to the overlord, which gains a core on each of them, while the colonial subject loses them and its cores there. The capital province of the colonial subject is never taken."
+ zz_seize_extra_regional_land_tooltip:0 "Requires this country to be your colonial subject and to own at least one province outside the colonial region of its capital."
+ zz_seize_extra_regional_land_alert_tooltip:0 "Take over the extra-regional land of your colonial subject."

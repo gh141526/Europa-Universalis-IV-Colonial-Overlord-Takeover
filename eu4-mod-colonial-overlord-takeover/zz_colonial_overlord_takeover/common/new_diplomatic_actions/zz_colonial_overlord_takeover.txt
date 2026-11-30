@@ -1,0 +1,81 @@
+# =============================================================================
+#  Colonial Overlord Takeover - new diplomatic action
+#
+#  Adds the diplomatic action "Seize Extra-Regional Land" for an overlord
+#  dealing with its own colonial subject (colonial nation). On use, every
+#  province owned by the colonial subject that is NOT part of the colonial
+#  region containing the subject's capital is transferred to the overlord.
+#
+#  Compatibility notes (why this works together with any other mod):
+#   * This file only ADDS a new action. It does not overwrite any vanilla
+#     file. The game loads every file in common/new_diplomatic_actions/,
+#     including the vanilla 00_diplomatic_actions.txt and files from other
+#     mods, so nothing here can break them.
+#   * "Colonial subject" is detected with the subject relation and the
+#     colonial-parent relation (is_subject_of / has_colonial_parent = ROOT),
+#     not with a hardcoded tag or subject type.
+#   * "The colonial region of the subject's capital" is detected at runtime
+#     with the colonial_region_for_scope_province scope, so colonial regions
+#     added or changed by other mods are handled automatically.
+# =============================================================================
+zz_seize_extra_regional_land = {
+	# Shown in the "Influence actions" section of the diplomacy view.
+	category = influence
+
+	# No acceptance step: a colonial subject cannot refuse its overlord.
+	require_acceptance = no
+
+	# Only visible when the selected country is our colonial subject.
+	is_visible = {
+		FROM = {
+			is_subject_of = ROOT
+			has_colonial_parent = ROOT
+		}
+	}
+
+	# Only clickable when the subject actually owns at least one province
+	# outside the colonial region of its capital.
+	is_allowed = {
+		FROM = {
+			is_subject_of = ROOT
+			has_colonial_parent = ROOT
+			any_owned_province = {
+				NOT = { is_capital = yes }
+				NOT = {
+					colonial_region_for_scope_province = {
+						is_capital = yes
+						owner = FROM
+					}
+				}
+			}
+		}
+	}
+
+	# Transfer every out-of-region province to the overlord.
+	# A single pass over all provinces is used (instead of changing ownership
+	# while iterating every_owned_province) so that no province can be skipped
+	# because the iterated collection changed mid-loop.
+	on_accept = {
+		every_province = {
+			limit = {
+				owner = FROM
+				NOT = { is_capital = yes }
+				NOT = {
+					colonial_region_for_scope_province = {
+						is_capital = yes
+						owner = FROM
+					}
+				}
+			}
+			cede_province = ROOT
+			remove_core = FROM
+			remove_territorial_core = FROM
+			add_core = ROOT
+		}
+	}
+
+	# Never used by the AI: this is a player-facing cleanup action.
+	ai_will_do = {
+		factor = 0
+	}
+}
