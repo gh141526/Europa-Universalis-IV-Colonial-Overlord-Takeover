@@ -70,8 +70,7 @@ zz_colonial_overlord_takeover/             ← Mod 本体文件夹
 
 ---
 
-## 四、兼容性：为什么“不管打了什么 Mod 都能用”
-
+## 四、兼容性
 1. **纯新增，不覆盖原版**：只往 `common/new_diplomatic_actions/` 里加了一个新文件。这个目录是官方给 Mod 新增外交行动用的，原版自己也在用（例如“授予普罗诺伊亚 / Land a Pronoiar”）。它不会改到你原来的任何文件。
 2. **不写死殖民地区名单**：判断“某省是否在殖民领首都所在殖民地区”用的是游戏运行时的
    `colonial_region_for_scope_province` 作用域，读取的是**当前游戏里的真实殖民地区数据**。
